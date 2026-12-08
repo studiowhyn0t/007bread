@@ -49,9 +49,9 @@
   .tpost.soon{-webkit-text-stroke:1px #9a9a9a}
   .tpost.soon small{color:#9a9a9a}
 
-  .poster::after,.sheet::after{content:'';position:absolute;inset:0;background:var(--noise) 0 0/80px;opacity:.7;pointer-events:none}
+  .poster::after,.sheet::after{content:'';position:absolute;inset:0;background:var(--noise) 0 0/80px;opacity:.45;pointer-events:none}
   .sheet{background:#efe9de}
-  #grainAll{position:fixed;inset:0;background:var(--noiseL) 0 0/80px;opacity:.35;pointer-events:none;z-index:80}
+  #grainAll{position:fixed;inset:0;background:var(--noiseL) 0 0/80px;opacity:.2;pointer-events:none;z-index:80}
   /* 포스터 옆에 같이 꽂힌 기록지(인사이트 시트·사진) */
   .papers{position:absolute;left:0;top:0;width:193px;height:440px;pointer-events:none;
     transition:transform .9s cubic-bezier(.6,0,.4,1)}
@@ -84,11 +84,12 @@
   .tst .ov{object-fit:cover;-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:multiply;filter:grayscale(1) sepia(.9) contrast(1.3) brightness(.85);opacity:.85}
   .ings{position:absolute;inset:0;pointer-events:none}
   .eat{position:absolute;left:-20%;top:-15%;width:140%;height:140%}
+  .lay{position:absolute;inset:0;pointer-events:none}
   .sw{position:absolute;left:14.2857%;top:10.714%;width:71.4286%;height:71.4286%}
   .ing{position:absolute;background:center/100% 100% no-repeat;filter:drop-shadow(0 5px 7px rgba(0,0,0,.35));
     font-size:calc(var(--w)*.05);line-height:1.42;letter-spacing:-.01em;word-break:keep-all}
   .ing .tx{position:absolute;display:flex;flex-direction:column;justify-content:center;z-index:2}
-  .ing::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--noise) 0 0/80px;
+  .ing::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--noise) 0 0/80px;opacity:.6;
     -webkit-mask:var(--shape) center/100% 100% no-repeat;mask:var(--shape) center/100% 100% no-repeat}
   .ing small{display:block;font-size:calc(var(--w)*.04);font-weight:700;opacity:.7;margin-bottom:.35em}
   .ing b{display:block;font-family:'Song Myung',serif;font-weight:400;font-size:calc(var(--w)*.08);line-height:1.22;margin-bottom:.3em}
@@ -199,9 +200,10 @@
     z-index:56;font-size:30px;line-height:1;font-weight:300;color:#fff;padding:6px 8px;opacity:.75;transition:opacity .2s}
   #plus:hover{opacity:1}
   #story.on ~ #plus, #viewer.on ~ #plus, #admin.on ~ #plus{display:none}
-  #admin{position:fixed;inset:0;z-index:58;background:var(--noise) 0 0/80px, #f1ece2;color:#2f3b2b;overflow:auto;-webkit-overflow-scrolling:touch;
+  #admin{position:fixed;inset:0;z-index:58;background:#f1ece2;color:#2f3b2b;overflow:auto;-webkit-overflow-scrolling:touch;
     opacity:0;pointer-events:none;transition:opacity .3s;user-select:text;-webkit-user-select:text;touch-action:pan-y}
   #admin.on{opacity:1;pointer-events:auto}
+  body:has(#admin.on) #grainAll{opacity:0;transition:opacity .3s}
   .ad{max-width:760px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px 80px}
   .ad-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
   .ad-top h1{font-family:'Song Myung',serif;font-weight:400;font-size:30px;margin:0}
@@ -268,14 +270,14 @@
 
 <div id="story">
   <div class="st-stage" id="stStage">
-    <div class="eat" id="eat"><div class="sw">
-    <div class="flip" id="flip">
+    <div class="eat" id="eat">
+    <div class="lay" id="layB"><div class="sw"><div class="flip" id="flip">
       <div class="face ff" id="stFront"></div>
       <div class="face fb" id="stBack"></div>
+    </div></div></div>
+    <div class="lay" id="layI"><div class="sw"><div class="ings" id="ings"></div></div></div>
+    <div class="lay" id="layL"><div class="sw"><div class="st-lid" id="stLid"></div></div></div>
     </div>
-    <div class="ings" id="ings"></div>
-    <div class="st-lid" id="stLid"></div>
-    </div></div>
   </div>
   <div class="st-hint" id="stHint">눌러서 뒤집어 보세요</div>
   <div class="st-btns" id="stBtns">
@@ -403,8 +405,8 @@ const $ = id => document.getElementById(id);
 (() => {
   const tile = (dark) => { const N=160, c=document.createElement('canvas'); c.width=c.height=N; const g=c.getContext('2d'), d=g.createImageData(N,N), A=d.data;
     for(let i=0;i<A.length;i+=4){ const r=Math.random();
-      if(dark){ const lt = r<.28; A[i]=lt?255:60; A[i+1]=lt?250:45; A[i+2]=lt?240:30; A[i+3]= r<.62 ? 14+Math.random()*(lt?34:46) : 0; }
-      else { A[i]=A[i+1]=A[i+2]=255; A[i+3]= r<.3 ? Math.random()*22 : 0; } }
+      if(dark){ const lt = r<.28; A[i]=lt?255:60; A[i+1]=lt?250:45; A[i+2]=lt?240:30; A[i+3]= r<.5 ? 8+Math.random()*(lt?20:26) : 0; }
+      else { A[i]=A[i+1]=A[i+2]=255; A[i+3]= r<.22 ? Math.random()*16 : 0; } }
     g.putImageData(d,0,0); return `url(${c.toDataURL('image/png')})`; };
   document.documentElement.style.setProperty('--noise', tile(true));
   document.documentElement.style.setProperty('--noiseL', tile(false));
@@ -823,14 +825,35 @@ async function toastImages(it){
     // 파일을 컴퓨터에서 바로 열면(file://) 캔버스로 픽셀을 못 읽음 → 포스터를 겹쳐서 태운 느낌만
     overlay = img.src; mask = c.toDataURL('image/png');
   }
-  grain(g, 30);
+  grain(g, 18);
 
   // 뒷면: 아직 안 구운 하얀 속살
   const [c2, g2] = mk();
   paint(g2, '#f8f2e4', '#f0e5cc', 'rgb(184,140,80)', 52, false);
-  grain(g2, 22);
+  grain(g2, 14);
 
-  return toastCache[it.ym] = {front:c.toDataURL('image/png'), back:c2.toDataURL('image/png'), overlay, mask, pos:it.posterPos||'50% 50%'};
+  // 덮개: 공공칠빵 로고(空孔漆 + 식빵)가 구워진 식빵
+  const [c3, g3] = mk();
+  paint(g3, '#f6e2b6', '#ebc98e', 'rgb(132,72,24)', 64, true);
+  const logo = await loadImage('assets/logo.jpg');
+  if(logo) try{
+    const [p, pg] = mk();
+    pg.fillStyle='#fff'; pg.fillRect(0,0,W,H);
+    const lw=W*.66, lh=lw*logo.height/logo.width;
+    pg.drawImage(logo, (W-lw)/2, H*.535-lh/2, lw, lh);
+    const a=g3.getImageData(0,0,W,H), b=pg.getImageData(0,0,W,H), A=a.data, B=b.data;
+    for(let i=0;i<A.length;i+=4){
+      if(!A[i+3]) continue;
+      const L=(B[i]*.3+B[i+1]*.59+B[i+2]*.11)/255;
+      const k=Math.pow(1-L,1.1)*.8*(Math.random()*.3+.78);
+      A[i]=A[i]*(1-k)+150*k; A[i+1]=A[i+1]*(1-k)+72*k; A[i+2]=A[i+2]*(1-k)+20*k;
+    }
+    g3.putImageData(a,0,0);
+  }catch(err){}
+  grain(g3, 18);
+  let lid; try{ lid=c3.toDataURL('image/png'); }catch(e){ lid=null; }
+
+  return toastCache[it.ym] = {front:c.toDataURL('image/png'), back:c2.toDataURL('image/png'), lid, overlay, mask, pos:it.posterPos||'50% 50%'};
 }
 function toastHTML(t, alt=''){
   if(!t.overlay) return `<img src="${t.front}" alt="${alt}">`;
@@ -844,10 +867,10 @@ async function openStory(){
   const it=ISSUES[idx], st=STORY[it.ym];
   if(!st) return;
   const t = await toastImages(it);
-  $('stFront').innerHTML=toastHTML(t,'포스터가 구워진 식빵'); $('stBack').innerHTML=`<img src="${t.back}" alt="">`; stLid.innerHTML=toastHTML(t);
+  $('stFront').innerHTML=toastHTML(t,'포스터가 구워진 식빵'); $('stBack').innerHTML=`<img src="${t.back}" alt="">`; stLid.innerHTML = t.lid ? `<img src="${t.lid}" alt="공공칠빵 로고가 구워진 식빵">` : toastHTML(t);
   state='story'; step=0; storyIng=ingredients(st);
   flip.classList.remove('turn'); ings.innerHTML='';
-  eatM={bites:[]}; eat.style.maskImage=''; eat.style.webkitMaskImage=''; eat.getAnimations().forEach(a=>a.cancel()); $('stEat').textContent='토스트를 눌러 한 입씩 먹어 보세요'; stLid.style.opacity=0; stLid.getAnimations().forEach(a=>a.cancel());
+  eatM={bites:[]}; LAYERS.forEach(([l])=>{ l.style.maskImage=''; l.style.webkitMaskImage=''; }); eat.getAnimations().forEach(a=>a.cancel()); $('stEat').textContent='토스트를 눌러 한 입씩 먹어 보세요'; stLid.style.opacity=0; stLid.getAnimations().forEach(a=>a.cancel());
   stBtns.classList.remove('on'); stHint.style.opacity=1; stHint.textContent='눌러서 뒤집어 보세요';
   story.classList.add('on'); back.classList.add('on'); sfx.swish();
   // 식빵이 쏙 하고 앞으로
@@ -886,15 +909,21 @@ function advance(){
   if(n===storyIng.length){                                // 구운 식빵을 덮어 완성
     step++;
     stLid.style.opacity=1;
-    stLid.animate([{transform:'translateY(-120%) rotate(-14deg)', opacity:0},{transform:'translateY(4%) rotate(-3deg)', opacity:1, offset:.7},{transform:'translateY(0) rotate(-4deg)', opacity:1}],
-      {duration:700, easing:'cubic-bezier(.3,.7,.3,1)', fill:'forwards'});
-    setTimeout(()=>{ sfx.ding(); stHint.style.opacity=0; stBtns.classList.add('on'); }, 520);
+    // 재료처럼 위에서 천천히 내려앉아 덮기
+    stLid.animate([
+      {scale:'1.3', rotate:'-9deg', opacity:0, filter:'drop-shadow(0 44px 34px rgba(0,0,0,.12))'},
+      {scale:'1.14', rotate:'-5deg', opacity:1, offset:.42, filter:'drop-shadow(0 28px 24px rgba(0,0,0,.25))'},
+      {scale:'.996', rotate:'-2.4deg', opacity:1, offset:.86, filter:'drop-shadow(0 16px 22px rgba(0,0,0,.55))'},
+      {scale:'1', rotate:'-2.5deg', opacity:1, filter:'drop-shadow(0 18px 26px rgba(0,0,0,.6))'}
+    ],{duration:1600, easing:'cubic-bezier(.25,.6,.3,1)', fill:'forwards'});
+    sfx.swish(); setTimeout(()=>sfx.tick(), 1250);
+    setTimeout(()=>{ sfx.ding(); stHint.style.opacity=0; stBtns.classList.add('on'); }, 1500);
     return;
   }
   // 완성 뒤에는 한 입씩 냠
   eatBite(ev);
 }
-const eat=$('eat');
+const eat=$('eat'), LAYERS=[[$('layL'),1.12,.42],[$('layI'),.86,0],[$('layB'),.9,-.05]];
 let eatM={bites:[]}, ev=null;
 function eatBite(e){
   if(!e || eatM.done) return;
@@ -904,7 +933,8 @@ function eatBite(e){
   const dx=(x-cx), dy=(y-cy)/k, L=Math.hypot(dx,dy)||1, R0=.085+Math.random()*.025;
   x += dx/L*R0*.45; y += dy/L*R0*.45*k;                         // 누른 곳 바로 바깥쪽에 이빨 중심
   eatM.bites.push({x, y, r:R0, a:Math.atan2(-dy, -dx)});
-  applyBites(eat, eatM);
+  // 덮개는 크게, 속재료와 아래 식빵은 조금 덜 — 베어 문 자리로 속이 살짝 보이게
+  LAYERS.forEach(([l, s, d])=>{ l._ratio=k; applyBites(l, eatM, s, d); });
   sfx.crunch(); toastCrumbs(e.clientX, e.clientY);
   eat.animate([{rotate:'0deg'},{rotate:'-1.5deg'},{rotate:'1deg'},{rotate:'0deg'}],{duration:220});
   if(eatM.bites.length >= 9){
@@ -1071,10 +1101,11 @@ function bite(c, m, e){
   c.animate([{transform:c.style.transform+' rotate(0deg)'},{transform:c.style.transform+' rotate(-1.2deg)'},
              {transform:c.style.transform+' rotate(.8deg)'},{transform:c.style.transform}],{duration:220});
 }
-function applyBites(c, m){
+function applyBites(c, m, sc=1, deep=0){
   const r=c._ratio||.72, g=[];
   const hole=(cx,cy,rad)=>`radial-gradient(ellipse ${rad*100}% ${rad*r*100}% at ${cx*100}% ${cy*100}%, transparent 97%, #000 100%)`;
-  m.bites.forEach(b=>{
+  m.bites.forEach(b0=>{
+    const b={...b0, r:b0.r*sc, x:b0.x+Math.cos(b0.a)*b0.r*deep, y:b0.y+Math.sin(b0.a)*b0.r*deep*r};
     // 만화 속 한입 자국처럼: 매끈한 원 세 개가 나란히 겹쳐 두 개의 작은 뾰족 끝만 남김
     const ix=Math.cos(b.a), iy=Math.sin(b.a), tx=-iy, ty=ix;   // 안쪽 방향, 가장자리 방향
     g.push(hole(b.x, b.y, b.r*.62));
